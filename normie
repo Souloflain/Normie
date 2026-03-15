@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>for normie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f, #ffecd2);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      animation: floatIn 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(40px) scale(0.9); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .emoji { font-size: 64px; margin-bottom: 16px; display: block; }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 900;
+      color: #2d2d2d;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #777;
+      font-size: 16px;
+      margin-bottom: 32px;
+      line-height: 1.5;
+    }
+
+    .question {
+      font-size: 18px;
+      font-weight: 700;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: #f5f5f5;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #444;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover {
+      background: #fff0ea;
+      border-color: #fcb69f;
+      transform: scale(1.02);
+    }
+
+    .progress {
+      font-size: 13px;
+      color: #bbb;
+      margin-bottom: 24px;
+    }
+
+    /* ---- JUMPSCARE OVERLAY ---- */
+    #scare {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      animation: flashRed 0.08s steps(1) 4;
+    }
+
+    #scare.show {
+      display: flex;
+    }
+
+    @keyframes flashRed {
+      0%   { background: #000; }
+      50%  { background: #cc0000; }
+      100% { background: #000; }
+    }
+
+    .scare-face {
+      font-size: min(55vw, 320px);
+      animation: scareIn 0.15s cubic-bezier(0.2, 0, 1, 1) both;
+      filter: drop-shadow(0 0 40px #ff0000);
+      line-height: 1;
+    }
+
+    @keyframes scareIn {
+      from { transform: scale(0.2) rotate(-20deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .scare-text {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(32px, 8vw, 72px);
+      font-weight: 900;
+      color: #ff4444;
+      text-align: center;
+      text-shadow: 0 0 30px #ff0000, 0 0 60px #ff0000;
+      animation: pulse 0.4s ease-in-out infinite alternate;
+      margin-top: 20px;
+      padding: 0 20px;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to   { transform: scale(1.06); }
+    }
+
+    .after-text {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(18px, 4vw, 28px);
+      color: #ffaaaa;
+      text-align: center;
+      margin-top: 12px;
+      font-weight: 700;
+      opacity: 0;
+      animation: fadeInDelayed 0.5s 0.6s forwards;
+    }
+
+    @keyframes fadeInDelayed {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="quiz">
+  <span class="emoji">✨</span>
+  <h1>Which Vibe Are You?</h1>
+  <p>Answer 3 quick questions to discover your true energy. It's scarily accurate 👀</p>
+  <div class="progress" id="progress">Question 1 of 3</div>
+  <div class="question" id="question">What's your ideal Saturday?</div>
+  <div class="options" id="options"></div>
+</div>
+
+<div id="scare">
+  <div class="scare-face">😱</div>
+  <div class="scare-text">NORMIE IS A BUM!!</div>
+  <div class="after-text">lmaooo got you 💀</div>
+</div>
+
+<script>
+  const questions = [
+    {
+      q: "What's your ideal Saturday?",
+      opts: ["Cozy day in 🛋️", "Brunch with friends ☕", "Hiking or outdoors 🌿", "Random adventure 🎲"]
+    },
+    {
+      q: "Pick a snack, no overthinking:",
+      opts: ["Chips & dip 🥔", "Fruit platter 🍓", "Ice cream 🍦", "Whatever's closest 🤷"]
+    },
+    {
+      q: "Your texting style?",
+      opts: ["Reply instantly ⚡", "Leave on read 👀", "Essay responses 📝", "Just send a meme 🐸"]
+    }
+  ];
+
+  let current = 0;
+
+  function renderQuestion() {
+    document.getElementById('progress').textContent = `Question ${current + 1} of ${questions.length}`;
+    document.getElementById('question').textContent = questions[current].q;
+    const opts = document.getElementById('options');
+    opts.innerHTML = '';
+    questions[current].opts.forEach(o => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = o;
+      btn.onclick = nextOrScare;
+      opts.appendChild(btn);
+    });
+  }
+
+  function nextOrScare() {
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      triggerScare();
+    }
+  }
+
+  function triggerScare() {
+    // Play beep using Web Audio API
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(60, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.4);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(5.0, ctx.currentTime + 0.3);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.8);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + 1.8);
+    } catch(e) {}
+
+    document.getElementById('scare').classList.add('show');
+  }
+
+  renderQuestion();
+</script>
+</body>
+</html>
